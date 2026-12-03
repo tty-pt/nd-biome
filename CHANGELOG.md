@@ -1,3 +1,30 @@
+## [1.0.6] - 2026-12-02
+
+### Changed
+- Updated README for 9/9 platforms, backfilled v1.0.4 in CHANGELOG, and published updated software docs.
+
+## [1.0.5] - 2026-12-02
+
+### Changed
+- **Standalone CI Verification (`.github/workflows/ci.yml`)**:
+  - Set `test_command: "true"` for standalone module packaging builds (runtime integration assertions run in `axil-nd`).
+
+## [1.0.4] - 2026-12-02
+
+### Added
+- **Cross-Platform 9/9 Packaging (`Makefile`, `.github/workflows/ci.yml`)**:
+  - Added Windows MinGW64 link flags (`-lstele`, `-Wl,--export-all-symbols`) and enabled Arch Linux (`pacman`), Windows (`winget` + Scoop), Android (`android-lib`), and iOS (`ios-lib` + SwiftPM XCFramework) packaging alongside `deb`, `apk`, `rpm`, `brew`, and `openbsd`.
+
+## [1.0.3] - 2026-12-02
+
+### Added
+- **Expanded Continental Biomes (`data/biomes.dsv`)**:
+  - Replaced redundant `tundra2`, `tundra3`, and `tundra4` entries with `alpine meadow`, `mediterranean`, and `wetland` biomes.
+
+### Changed
+- **Portable `libstele/mk` Build Modernization (`Makefile`, `.github/workflows/ci.yml`)**: Migrated to `include ttypt/include.mk` via Make search paths, dropped legacy `../mk` fallback, adopted `CFLAGS-LIB`/`CFLAGS-BIN` in `objects-set.mk`, and added explicit `libstele` packaging dependencies in CI (`83750b9`, `482bc6a`, `c8ac92f`, `44faa8c`, `382a6bb`).
+- Refactored `stllog` logging comments, removed `add-prefix` Makefile paths, and cleaned module dependencies.
+
 ## [1.0.2]
 
 - **Declarative DSV Table (`data/biomes.dsv`)**:
@@ -9,7 +36,7 @@
 ## [1.0.1]
 
 - **macOS: link with `-undefined dynamic_lookup`.** macOS `ld` rejects
-  undefined symbols in a shared library, but `WARN` needs `qsyslog` — an
+  undefined symbols in a shared library, but `WARN` needs `stllog` — an
   engine-provided function pointer resolved at `dlopen` time (Linux allows
   this by default). `-undefined dynamic_lookup` is the Darwin equivalent, set
   as `LDFLAGS-libnd-biome-Darwin` so no other platform is affected.

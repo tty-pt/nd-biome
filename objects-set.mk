@@ -1,1 +1,1 @@
-CFLAGS-libnd-biome-o := -fPIC
+CFLAGS-libnd-biome-o += ${CFLAGS-LIB}
